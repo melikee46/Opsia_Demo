@@ -1,0 +1,81 @@
+:root {
+  --bg-base: #0f1623;
+  --bg-elevated: #162033;
+  --bg-deep: #090d16;
+
+  --accent-yellow: #ffc933;
+  --accent-yellow-soft: #e5ae1a;
+  --accent-orange: #ff7a3d;
+
+  --ind-blue: #2c5d8a;
+  --ind-blue-light: #467eb0;
+  --ind-blue-dark: #1e3f5f;
+
+  --ind-gray: #526075;
+  --ind-gray-light: #8291a8;
+  --ind-gray-dark: #263142;
+
+  --cream: #f6f1e7;
+  --cream-muted: #c8c1b4;
+  --grain-opacity: 0.035;
+
+  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background-color: var(--bg-base);
+  color: var(--cream);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-yellow);
+  outline-offset: 3px;
+}
+
+/* Özel dişli imleci aktifken sistem imlecini gizle (yalnızca masaüstü/fare) */
+.custom-cursor-active,
+.custom-cursor-active * {
+  cursor: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

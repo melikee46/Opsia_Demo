@@ -1,0 +1,425 @@
+.scene-intro {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 95% 65% at 50% 24%, var(--bg-elevated) 0%, var(--bg-base) 56%, var(--bg-deep) 100%);
+}
+
+/* Maket masası ufuk zemini ve çok ince stüdyo ızgarası */
+.scene-grid-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(rgba(200, 193, 180, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, transparent 0%, transparent 66%, rgba(9, 13, 22, 0.55) 100%);
+  background-size: 36px 36px, 100% 100%;
+}
+
+/* Yukarıdan soldan sağa sırayla yanan 3 sıcak stüdyo ışık konisi */
+.spotlight-cones {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.spotlight-cone {
+  position: absolute;
+  top: -6%;
+  width: 44vw;
+  height: 92vh;
+  opacity: 0;
+  transition: opacity 0.55s ease;
+  mix-blend-mode: screen;
+}
+
+.spotlight-cone--left {
+  left: 2vw;
+  background: radial-gradient(
+    ellipse 52% 68% at 46% 18%,
+    rgba(255, 201, 51, 0.09) 0%,
+    rgba(246, 241, 231, 0.03) 42%,
+    transparent 74%
+  );
+}
+
+.spotlight-cone--center {
+  left: 50%;
+  width: 56vw;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse 58% 72% at 50% 16%,
+    rgba(255, 201, 51, 0.13) 0%,
+    rgba(246, 241, 231, 0.04) 46%,
+    transparent 76%
+  );
+}
+
+.spotlight-cone--right {
+  right: 2vw;
+  background: radial-gradient(
+    ellipse 52% 68% at 54% 18%,
+    rgba(255, 201, 51, 0.09) 0%,
+    rgba(246, 241, 231, 0.03) 42%,
+    transparent 74%
+  );
+}
+
+/* Parallax Katmanları: tam ekran koordinatlarıyla hizalı */
+.parallax-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.layer-bg {
+  z-index: 2;
+}
+
+.layer-mid {
+  z-index: 4;
+}
+
+.layer-rear-workers {
+  z-index: 6;
+}
+
+.layer-belt {
+  z-index: 8;
+}
+
+.layer-fg-workers {
+  z-index: 10;
+}
+
+.layer-fx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 12;
+  pointer-events: none;
+}
+
+/* Tilt-Shift Maket Odak Efekti (hafif, GPU dostu; mobilde kapatılır) */
+.tilt-shift-enabled .layer-bg {
+  filter: blur(1.2px);
+}
+
+.tilt-shift-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 13;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background:
+    linear-gradient(to bottom, rgba(9, 13, 22, 0.34) 0%, transparent 18%, transparent 82%, rgba(9, 13, 22, 0.38) 100%);
+}
+
+.tilt-shift-enabled .tilt-shift-frame {
+  opacity: 1;
+}
+
+/* Çok düşük opaklıklı (%3.5) ince film greni */
+.film-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+  opacity: var(--grain-opacity, 0.035);
+  background-repeat: repeat;
+  background-size: 128px 128px;
+}
+
+/* Yumuşak stüdyo vignette */
+.scene-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 14;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 86% 80% at 50% 50%,
+    rgba(15, 22, 35, 0) 56%,
+    rgba(9, 13, 22, 0.56) 100%
+  );
+}
+
+/* Açılış karanlık perdesi (3 sn koreografinin ilk adımı) */
+.intro-dimmer {
+  position: absolute;
+  inset: 0;
+  z-index: 18;
+  pointer-events: none;
+  background: #060911;
+  opacity: 1;
+  transition: opacity 0.9s ease;
+}
+
+.intro-dimmer.is-lit {
+  opacity: 0;
+}
+
+/* ============================================================================
+   Üst Başlık Alanı — Bandın üstünde, ferah maket stüdyo tipografisi
+   ============================================================================ */
+.hero-header {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: clamp(74px, 11vh, 108px);
+  padding-inline: 20px;
+  pointer-events: none;
+}
+
+.hero-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(32px, 5.4vw, 66px);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: var(--cream);
+  text-shadow: 0 6px 24px rgba(9, 13, 22, 0.55);
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.title-char {
+  display: inline-block;
+  white-space: pre;
+  opacity: 0;
+  transform: translate3d(-28px, 6px, 0) scale(0.92);
+  transition:
+    transform 0.52s cubic-bezier(0.22, 1.22, 0.36, 1),
+    opacity 0.34s ease;
+}
+
+.title-char.is-settled {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.hero-slogan {
+  margin: clamp(10px, 1.5vh, 16px) 0 0;
+  max-width: min(580px, 88vw);
+  font-family: var(--font-body);
+  font-size: clamp(14px, 1.55vw, 19px);
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  color: var(--cream-muted);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.hero-slogan.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================================================
+   Intro Aksiyon Grubu (Birincil Buton + İkincil Bağlantılar)
+   ============================================================================ */
+.intro-actions {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(50px, 7.4vh, 74px);
+  transform: translateX(-50%) translateY(10px);
+  z-index: 24;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.intro-actions.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
+}
+
+.intro-cta-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  background: var(--accent-yellow);
+  color: var(--bg-base);
+  font-family: var(--font-display);
+  font-size: clamp(13px, 1.35vw, 15px);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: 0 10px 26px rgba(9, 13, 22, 0.48), 0 0 0 1px rgba(255, 201, 51, 0.35);
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  white-space: nowrap;
+}
+
+.intro-cta-primary:hover {
+  transform: translateY(-2px);
+  background: #ffd457;
+  box-shadow: 0 14px 30px rgba(9, 13, 22, 0.56);
+}
+
+.intro-cta-primary:active {
+  transform: translateY(0);
+}
+
+.intro-secondary-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.intro-cta-link {
+  color: var(--cream-muted);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 3px 6px;
+  border-radius: 6px;
+  transition: color 0.18s ease, background-color 0.18s ease;
+}
+
+.intro-cta-link:hover {
+  color: var(--accent-yellow);
+  background: rgba(255, 201, 51, 0.08);
+}
+
+.intro-cta-sep {
+  color: rgba(200, 193, 180, 0.45);
+  font-size: 12px;
+}
+
+/* ============================================================================
+   Özel Minimal Dişli İmleci
+   ============================================================================ */
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform;
+  transition: opacity 0.18s ease;
+}
+
+.custom-cursor.is-visible {
+  opacity: 1;
+}
+
+.custom-cursor-inner {
+  transform-origin: 12px 12px;
+  transition: transform 0.15s cubic-bezier(0.22, 1.2, 0.36, 1);
+  filter: drop-shadow(0 3px 6px rgba(9, 13, 22, 0.55));
+}
+
+.custom-cursor.is-hover .custom-cursor-inner {
+  transform: scale(1.22);
+}
+
+.custom-cursor.is-clicking .custom-cursor-inner {
+  transform: scale(0.9) rotate(-24deg);
+}
+
+/* ============================================================================
+   SVG / Eleman Yardımcıları & Sakin LED Animasyonları
+   ============================================================================ */
+.factory-svg,
+.conveyor-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.worker-node,
+.part-node {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+.belt-slats-track {
+  will-change: transform;
+}
+
+.led-calm {
+  animation: ledSoft 3.6s ease-in-out infinite;
+}
+
+.led-calm-alt {
+  animation: ledSoft 4.4s ease-in-out 1.4s infinite;
+}
+
+@keyframes ledSoft {
+  0%,
+  100% {
+    opacity: 0.95;
+  }
+  50% {
+    opacity: 0.32;
+  }
+}
+
+@keyframes cueBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(3.5px);
+  }
+}
+
+/* ============================================================================
+   Responsive (Tablet & Mobil)
+   ============================================================================ */
+@media (max-width: 1024px) {
+  .hero-header {
+    padding-top: clamp(72px, 10vh, 96px);
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-header {
+    padding-top: clamp(68px, 9.5vh, 88px);
+  }
+
+  /* Mobilde ağır bulanıklık ve grain'i kapat / azalt */
+  .tilt-shift-enabled .layer-bg {
+    filter: none;
+  }
+
+  .film-grain {
+    opacity: 0.015;
+  }
+
+  .intro-actions {
+    bottom: clamp(46px, 6.8vh, 62px);
+    gap: 8px;
+  }
+
+  .intro-cta-primary {
+    padding: 10px 18px;
+    font-size: 13px;
+  }
+}

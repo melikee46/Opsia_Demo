@@ -1,0 +1,20 @@
+# Ortam değişkenleri ve gizli anahtarlar
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+serviceAccount*.json
+id_rsa*
+
+# Bağımlılıklar ve derleme çıktıları
+node_modules/
+dist/
+.vercel/
+coverage/
+
+# Log ve işletim sistemi dosyaları
+*.log
+.DS_Store
