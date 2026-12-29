@@ -15,7 +15,7 @@ export const CONTENT = {
   programCreditText: 'She by Driventure 2026 programında geliştirildi',
 
   // 3. Sahne sırası (tek satırdan değiştirilebilir)
-  scenes: ['intro', 'about', 'product', 'team'],
+  scenes: ['intro', 'about', 'product', 'demo', 'team'],
 
   // 4. Sahne adresleri, menü etiketleri ve sayfa başlıkları
   sceneMeta: {
@@ -42,6 +42,14 @@ export const CONTENT = {
       navLabel: 'Ürünümüz',
       dotLabel: 'Ürünümüz',
       pageTitle: 'Ürünümüz | Opsia',
+    },
+    demo: {
+      id: 'demo',
+      route: 'demo',
+      hash: '#/demo',
+      navLabel: 'Demo',
+      dotLabel: 'Demo',
+      pageTitle: 'Demo | Opsia',
     },
     team: {
       id: 'team',
@@ -97,68 +105,54 @@ export const CONTENT = {
     ],
   },
 
-  // 7. Scene03Product (Ürünümüz)
+  // 7. Scene03Product (Ürünümüz) & Scene04Demo (Ürünü Deneyimleyin)
   product: {
     eyebrow: 'Ürünümüz',
     subtitle: 'Ustanın bildiğini oyun gibi öğreten dijital eğitim.',
     description:
-      "Opsia, robotik punta kaynak hücrelerindeki yeni operatörler için tasarlanmış kısa bir eğitim oyunudur. Hücre durduğunda ne yapılacağını, güvenli bir ortamda önceden öğretir. Tablet veya telefondan, QR kodla açılır. Robota, PLC'ye veya hat verisine bağlanmaz.",
+      "Punta kaynak hücrelerindeki yeni operatörler için QR kodla açılan kısa eğitim oyunu. Robota veya PLC'ye bağlanmaz.",
     risksTitle: 'Üç riski ekrana taşıyoruz',
     risks: [
       {
         title: 'Adım atlanmaz',
-        text: 'Adımlar sırayla gelir. Kişisel kilit adımı geçilmeden devam edilmez.',
+        text: 'Kişisel kilit adımı geçilmeden devam edilmez.',
       },
       {
         title: 'Hata ekranda yapılır',
-        text: 'Yanlış seçim seviyeyi bitirir, ustanın kısa anlatımı nedenini gösterir. Yanlış öğrenmek sahada değil ekranda olur.',
+        text: 'Yanlış seçimde usta kısa anlatımla doğrusunu gösterir.',
       },
       {
         title: 'Kurum görür',
-        text: "Hangi adımda takılındığı ve 'dur ve sor' kararları hücre ve vardiya özetine yansır.",
+        text: 'Takılınan adımlar vardiya özetine yansır.',
       },
     ],
     howItWorksTitle: 'Nasıl çalışır?',
     steps: [
-      {
-        number: '1',
-        icon: 'eye',
-        title: 'Durumu gör',
-        text: 'Sahada karşılaşabileceğin kısa bir senaryo.',
-      },
-      {
-        number: '2',
-        icon: 'tap',
-        title: 'Karar ver',
-        text: 'Ekrandaki seçeneklerden birini seç. Zamanlayıcı yok.',
-      },
-      {
-        number: '3',
-        icon: 'check',
-        title: 'Sonucu öğren',
-        text: 'Doğru adımı gör, gerekirse tekrar et.',
-      },
+      { number: '1', icon: 'eye', title: 'Durumu gör' },
+      { number: '2', icon: 'tap', title: 'Karar ver' },
+      { number: '3', icon: 'check', title: 'Sonucu öğren' },
     ],
     gamesTitle: 'İki kısa oyun',
     games: [
       {
         title: 'Haftalık kontrol',
-        meta: 'haftada bir, yaklaşık 3 dakika',
-        text: "İstasyonu kontrol et, KKD'yi tak, elektrot başlığına bak, ilk kaynağı gözle kontrol et.",
+        meta: 'haftada bir · ~3 dk',
+        text: 'İstasyon, KKD, elektrot başlığı ve ilk kaynak kontrolü.',
       },
       {
         title: 'Hücre durdu',
-        meta: 'nadir an, zamanlayıcı yok',
-        text: 'Alarmı oku, lideri çağır, enerjiyi izole et, kilidini tak. Hız değil, doğru karar ödüllendirilir.',
+        meta: 'nadir an · zamanlayıcı yok',
+        text: 'Alarmı oku, lideri çağır, enerjiyi izole et, kilidini tak.',
       },
     ],
     // Oyun yayına çıkınca yalnızca bu satırı güncelleyin.
-    // Beklenen biçim: "https://demo.markaniz.com/?vitrin=1"
-    demoUrl: '',
+    demoUrl: 'https://gamefiction.vercel.app/',
+    demoQrImage: '/demo-qr.png',
     demoSection: {
+      eyebrow: 'Demo',
       title: 'Ürünü deneyimleyin',
       description:
-        'Demo ayrı bir web adresinde, yeni sekmede açılır. Böylece tanıtım sitesi ile ürün birbirinden bağımsız kalır.',
+        'Demo ayrı bir web adresinde, yeni sekmede açılır. Tanıtım sitesi ile ürün birbirinden bağımsız çalışır.',
       buttonActiveLabel: 'Demoyu Aç',
       buttonSoonLabel: 'Yakında',
       note: 'Demo ayrı bir web sitesinde açılır.',
@@ -168,8 +162,6 @@ export const CONTENT = {
     // Ekran görüntüsü yollarını buraya dizi olarak ekleyin (örn. ['/screens/01.png']).
     // Boşsa hata vermez; yer tutucu prototip ekranları döngüde gösterilir.
     screenshots: [],
-    prototypeDisclaimer:
-      'Gösterilen ekranlar prototiptendir; senaryo adımları örnektir ve kullanılacağı kurumun onaylı prosedürleriyle doğrulanır.',
   },
 
   // 8. Scene04Team (Biz Kimiz — 5 kişi, rol uydurulmaz)

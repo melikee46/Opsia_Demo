@@ -1,31 +1,30 @@
 /**
- * Scene03Product — Ürünümüz Sahnesi
+ * Scene03Product — Ürünümüz Sahnesi (Sadeleştirilmiş Vitrin)
  * ---------------------------------------------------------------------------
- * Sol tarafta metin, üç risk kartı, nasıl çalışır (3 adım) ve iki kısa oyun.
- * Sağda 390x800 oranlı telefon çerçevesi (canlı iframe YOK; döngüde ekran
- * görüntüleri veya temiz yer tutucu çizimler) + "Ürünü deneyimleyin" bölümü
- * (demoUrl durumuna göre "Demoyu Aç" + gerçek QR veya "Yakında" pasif buton).
+ * Sol tarafta kısa, öz ürün özeti + 3 risk + 3 adımlı akış + 2 kısa oyun.
+ * Sağ tarafta 390x800 oranlı telefon çerçevesi (canlı iframe YOK; döngüde
+ * ekran görüntüleri veya yer tutucu prototip ekranları).
+ * "Ürünü deneyimleyin" (Demo + QR) ayrı Scene04Demo sahnesine taşındı.
  */
 
-import QRCode from 'qrcode';
 import { CONFIG } from '../config.js';
 import { CONTENT } from '../content.js';
 import { escapeHtml, sanitizeExternalUrl } from '../utils/security.js';
 
 function getStepIcon(kind) {
   if (kind === 'eye') {
-    return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    return `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M2 12s3.8-6 10-6 10 6 10 6-3.8 6-10 6-10-6-10-6z" stroke="currentColor" stroke-width="2"/>
       <circle cx="12" cy="12" r="2.8" fill="currentColor"/>
     </svg>`;
   }
   if (kind === 'tap') {
-    return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    return `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M9 11V6a3 3 0 0 1 6 0v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
       <path d="M6 13h12l-1.2 7H7.2L6 13z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
     </svg>`;
   }
-  return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  return `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
     <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
   </svg>`;
 }
@@ -132,11 +131,14 @@ export class Scene03Product {
 
   mount() {
     const { brandName, product } = this.content;
-    // Dış demo bağlantısı yalnızca http/https; QR kodu ise yalnızca doğrulanmış https kabul eder
     const demoUrl = sanitizeExternalUrl(product.demoUrl);
     const qrDemoUrl = sanitizeExternalUrl(product.demoUrl, { httpsOnly: true });
     const hasDemo = Boolean(demoUrl);
     const hasQrDemo = Boolean(qrDemoUrl);
+    const customQrImg =
+      typeof product.demoQrImage === 'string' && product.demoQrImage.startsWith('/')
+        ? product.demoQrImage
+        : '';
 
     this.root = document.createElement('section');
     this.root.className = 'scene-panel scene-product';
@@ -157,15 +159,10 @@ export class Scene03Product {
     const stepsHtml = product.steps
       .map(
         (step) => `
-          <li class="product-step">
-            <div class="product-step-num">${escapeHtml(step.number)}</div>
-            <div class="product-step-body">
-              <div class="product-step-head">
-                <span class="product-step-icon">${getStepIcon(step.icon)}</span>
-                <strong>${escapeHtml(step.title)}</strong>
-              </div>
-              <p>${escapeHtml(step.text)}</p>
-            </div>
+          <li class="product-step-chip">
+            <span class="product-step-num">${escapeHtml(step.number)}</span>
+            <span class="product-step-icon">${getStepIcon(step.icon)}</span>
+            <strong>${escapeHtml(step.title)}</strong>
           </li>
         `
       )
@@ -185,77 +182,69 @@ export class Scene03Product {
       )
       .join('');
 
-    const demoButtonHtml = hasDemo
-      ? `<a href="${escapeHtml(demoUrl)}" target="_blank" rel="noopener noreferrer" class="demo-btn">${escapeHtml(product.demoSection.buttonActiveLabel)}</a>`
-      : `<button type="button" class="demo-btn is-disabled" disabled aria-disabled="true">${escapeHtml(product.demoSection.buttonSoonLabel)}</button>`;
-
-    const qrBoxHtml = hasQrDemo
-      ? `
-        <div class="demo-qr-card" aria-label="Demo bağlantısı QR kodu">
-          <canvas class="demo-qr-canvas" width="180" height="180"></canvas>
-          <span class="demo-qr-caption">${escapeHtml(product.demoSection.qrCaption)}</span>
-        </div>
-      `
-      : `
-        <div class="demo-qr-card is-placeholder">
-          <div class="demo-qr-placeholder-inner">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <rect x="3" y="3" width="7" height="7" rx="1.2" stroke="currentColor" stroke-width="1.8"/>
-              <rect x="14" y="3" width="7" height="7" rx="1.2" stroke="currentColor" stroke-width="1.8"/>
-              <rect x="3" y="14" width="7" height="7" rx="1.2" stroke="currentColor" stroke-width="1.8"/>
-              <path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 19h2v2h-2zM19 14h2v2h-2z" fill="currentColor"/>
-            </svg>
-            <span>${escapeHtml(product.demoSection.qrSoonText)}</span>
-          </div>
-        </div>
-      `;
-
     this.root.innerHTML = `
       <div class="scene-scroll-body">
         <div class="scene-inner product-layout">
           <div class="product-copy">
-            <span class="scene-eyebrow">${product.eyebrow}</span>
-            <h2 class="scene-heading">${brandName}</h2>
-            <p class="product-subtitle">${product.subtitle}</p>
-            <p class="product-desc">${product.description}</p>
+            <span class="scene-eyebrow">${escapeHtml(product.eyebrow)}</span>
+            <h2 class="scene-heading">${escapeHtml(brandName)}</h2>
+            <p class="product-subtitle">${escapeHtml(product.subtitle)}</p>
+            <p class="product-desc">${escapeHtml(product.description)}</p>
 
             <div class="product-block">
-              <h3 class="section-subhead">${product.risksTitle}</h3>
+              <h3 class="section-subhead">${escapeHtml(product.risksTitle)}</h3>
               <div class="product-risks-grid">${risksHtml}</div>
             </div>
 
             <div class="product-block">
-              <h3 class="section-subhead">${product.howItWorksTitle}</h3>
-              <ol class="product-steps-list">${stepsHtml}</ol>
+              <h3 class="section-subhead">${escapeHtml(product.howItWorksTitle)}</h3>
+              <ol class="product-steps-inline">${stepsHtml}</ol>
             </div>
 
             <div class="product-block">
-              <h3 class="section-subhead">${product.gamesTitle}</h3>
+              <h3 class="section-subhead">${escapeHtml(product.gamesTitle)}</h3>
               <div class="product-games-grid">${gamesHtml}</div>
+            </div>
+
+            <div class="product-demo-link-row">
+              ${
+                hasDemo
+                  ? `<a href="${escapeHtml(demoUrl)}" target="_blank" rel="noopener noreferrer" class="demo-btn">${escapeHtml(product.demoSection.buttonActiveLabel)}</a>`
+                  : ''
+              }
+              <button type="button" class="product-go-demo-btn">
+                <span>${hasDemo ? 'QR ile Telefonda Aç' : escapeHtml(product.demoSection.title)}</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 12H19M13 6L19 12L13 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
             </div>
           </div>
 
           <div class="product-showcase">
-            <div class="phone-column">
-              <!-- TODO: İleride canlı önizleme için telefon çerçevesi içinde iframe açılabilir. -->
-              <div class="phone-frame" aria-label="${brandName} mobil ekran önizlemesi">
-                <div class="phone-notch" aria-hidden="true"></div>
-                <div class="phone-screen-stage"></div>
-                <div class="phone-dots-indicator" aria-hidden="true"></div>
-              </div>
-              <p class="prototype-disclaimer">${product.prototypeDisclaimer}</p>
-            </div>
-
-            <div class="demo-panel">
-              <h3 class="demo-title">${product.demoSection.title}</h3>
-              <p class="demo-desc">${product.demoSection.description}</p>
-              <div class="demo-action-row">
-                <div class="demo-btn-col">
-                  ${demoButtonHtml}
-                  <p class="demo-note">${product.demoSection.note}</p>
+            <div class="product-showcase-row">
+              <div class="phone-column">
+                <!-- TODO: İleride canlı önizleme için telefon çerçevesi içinde iframe açılabilir. -->
+                <div class="phone-frame phone-frame--large" aria-label="${escapeHtml(brandName)} mobil ekran önizlemesi">
+                  <div class="phone-notch" aria-hidden="true"></div>
+                  <div class="phone-screen-stage"></div>
+                  <div class="phone-dots-indicator" aria-hidden="true"></div>
                 </div>
-                ${qrBoxHtml}
               </div>
+              ${
+                hasQrDemo
+                  ? `
+                    <div class="demo-qr-card product-inline-qr" aria-label="Demo bağlantısı QR kodu">
+                      ${
+                        customQrImg
+                          ? `<img src="${escapeHtml(customQrImg)}" alt="Opsia demo QR kodu" class="demo-qr-img" width="180" height="180" />`
+                          : `<canvas class="demo-qr-canvas" width="180" height="180"></canvas>`
+                      }
+                      <span class="demo-qr-caption">${escapeHtml(product.demoSection.qrCaption)}</span>
+                    </div>
+                  `
+                  : ''
+              }
             </div>
           </div>
         </div>
@@ -265,28 +254,12 @@ export class Scene03Product {
     this.container.appendChild(this.root);
     this._mountPhoneSlides();
 
-    if (hasQrDemo) {
-      const qrCanvas = this.root.querySelector('.demo-qr-canvas');
-      if (qrCanvas) {
-        QRCode.toCanvas(
-          qrCanvas,
-          qrDemoUrl,
-          {
-            width: 180,
-            margin: 3,
-            color: {
-              dark: '#071522',
-              light: '#ffffff',
-            },
-          },
-          (err) => {
-            if (err) {
-              console.warn('[Scene03Product] QR kod oluşturulamadı:', err);
-            }
-          }
-        );
+    const goDemoBtn = this.root.querySelector('.product-go-demo-btn');
+    goDemoBtn?.addEventListener('click', () => {
+      if (typeof this.goToScene === 'function') {
+        this.goToScene('demo', { source: 'product-demo-cta' });
       }
-    }
+    });
   }
 
   _mountPhoneSlides() {

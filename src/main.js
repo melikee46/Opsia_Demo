@@ -19,6 +19,7 @@ import { CONTENT } from './content.js';
 import { Scene01Intro } from './scenes/Scene01Intro/index.js';
 import { Scene02About } from './scenes/Scene02About.js';
 import { Scene03Product } from './scenes/Scene03Product.js';
+import { Scene04Demo } from './scenes/Scene04Demo.js';
 import { Scene04Team } from './scenes/Scene04Team.js';
 import { createCustomCursor } from './scenes/Scene01Intro/cursor.js';
 
@@ -51,6 +52,7 @@ const SCENE_FACTORIES = {
   intro: (ctx) => new Scene01Intro(ctx),
   about: (ctx) => new Scene02About(ctx),
   product: (ctx) => new Scene03Product(ctx),
+  demo: (ctx) => new Scene04Demo(ctx),
   team: (ctx) => new Scene04Team(ctx),
 };
 

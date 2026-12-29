@@ -475,22 +475,53 @@
   color: var(--cream-muted);
 }
 
-.product-steps-list {
+.product-steps-inline {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.product-step-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(15, 34, 54, 0.72);
+  border: 1px solid rgba(111, 153, 206, 0.2);
+  font-size: 12.5px;
+  color: var(--cream);
+}
+
+.product-demo-link-row {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 10px;
 }
 
-.product-step {
-  display: flex;
-  gap: 9px;
-  padding: 10px 11px;
-  border-radius: 12px;
-  background: rgba(38, 49, 66, 0.42);
-  border: 1px solid rgba(200, 193, 180, 0.12);
+.product-go-demo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: rgba(199, 84, 80, 0.16);
+  border: 1px solid rgba(199, 84, 80, 0.48);
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.product-go-demo-btn:hover {
+  background: var(--accent-yellow);
+  transform: translateY(-1px);
 }
 
 .product-step-num {
@@ -555,11 +586,18 @@
   gap: 10px;
 }
 
+.product-showcase-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 2vw, 24px);
+  width: 100%;
+}
+
 .phone-column {
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 100%;
 }
 
 .phone-frame {
@@ -812,12 +850,44 @@
   background: var(--accent-yellow);
 }
 
-.prototype-disclaimer {
-  margin: 8px 0 0;
-  max-width: 300px;
-  text-align: center;
-  font-size: 11px;
-  line-height: 1.4;
+.phone-frame--large {
+  width: clamp(174px, 15.5vw, 208px);
+  border-radius: 30px;
+  padding: 10px;
+}
+
+/* ============================================================================
+   Scene04Demo — Ayrı Ferah Ürünü Deneyimleyin Sahnesi
+   ============================================================================ */
+.demo-scene-layout {
+  align-items: center;
+  justify-content: center;
+}
+
+.demo-stage-card {
+  width: min(820px, 100%);
+  padding: clamp(24px, 4vw, 44px);
+  border-radius: 22px;
+  background: rgba(15, 34, 54, 0.78);
+  border: 1px solid rgba(199, 84, 80, 0.35);
+  box-shadow: 0 24px 50px rgba(4, 12, 20, 0.52);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(20px, 4vw, 44px);
+}
+
+.demo-stage-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 440px;
+}
+
+.demo-stage-desc {
+  margin: 12px 0 20px;
+  font-size: clamp(14px, 1.25vw, 16px);
+  line-height: 1.55;
   color: var(--cream-muted);
 }
 
@@ -907,10 +977,12 @@
   box-shadow: 0 8px 20px rgba(6, 9, 17, 0.35);
 }
 
-.demo-qr-canvas {
+.demo-qr-canvas,
+.demo-qr-img {
   width: 180px;
   height: 180px;
   display: block;
+  object-fit: contain;
 }
 
 .demo-qr-caption {
@@ -1186,30 +1258,57 @@
 /* ============================================================================
    Responsive (<= 900px, <= 768px, <= 640px)
    ============================================================================ */
+@media (max-width: 1080px) {
+  .phone-frame--large {
+    width: clamp(138px, 16vw, 174px);
+    border-radius: 24px;
+    padding: 8px;
+  }
+
+  .product-inline-qr .demo-qr-img,
+  .product-inline-qr .demo-qr-canvas {
+    width: 138px;
+    height: 138px;
+  }
+}
+
 @media (max-width: 1024px) {
-  .about-top-grid,
-  .product-layout {
+  .about-top-grid {
     grid-template-columns: 1fr;
     gap: 20px;
+  }
+
+  .team-layout,
+  .demo-scene-layout {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 720px) {
+  .product-layout {
+    grid-template-columns: 1fr;
+    gap: 18px;
   }
 
   .scene-inner {
     justify-content: flex-start;
   }
 
-  .team-layout {
-    justify-content: center;
-  }
-}
-
-@media (max-width: 900px) {
-  /* Mobilde/dar ekranda QR gösterilmez */
-  .demo-qr-card {
-    display: none;
+  .demo-stage-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 20px 16px;
+    max-width: 100%;
   }
 
-  .demo-action-row {
-    justify-content: flex-start;
+  .demo-stage-copy,
+  .demo-btn-col {
+    align-items: center;
+  }
+
+  .product-showcase-row {
+    flex-wrap: wrap;
   }
 }
 
@@ -1265,7 +1364,7 @@
 
 @media (max-width: 640px) {
   .scene-inner {
-    padding: 64px 16px 56px;
+    padding: 64px 16px 76px;
   }
 
   .about-diorama-wrap {
