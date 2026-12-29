@@ -18,3 +18,4 @@ coverage/
 # Log ve işletim sistemi dosyaları
 *.log
 .DS_Store
+Icon?

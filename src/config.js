@@ -14,49 +14,49 @@ export const CONFIG = {
     slogan: CONTENT.intro.slogan,
   },
 
-  // 2. Sıkı Renk Paleti (Koyu Lacivert/Antrasit + Sıcak Sarı + Tek Turuncu Aksan + Endüstriyel Mavi/Gri + Krem Beyaz)
+  // 2. Ana Tema Renk Paleti (Ink Black #071522 + Dark Wine #7C2A27 + Blushed Brick #C75450 + Aura Mavisi)
   palette: {
-    bgBase: '#0f1623',
-    bgElevated: '#162033',
-    bgDeep: '#090d16',
+    bgBase: '#071522',
+    bgElevated: '#0f2236',
+    bgDeep: '#040c14',
 
-    accentYellow: '#ffc933',
-    accentYellowSoft: '#e5ae1a',
-    accentOrange: '#ff7a3d', // Yalnızca küçük vurgularda kullanılır
+    accentYellow: '#c75450', // Ana vurgu: Blushed Brick
+    accentYellowSoft: '#7c2a27', // Koyu vurgu: Dark Wine
+    accentOrange: '#7c2a27', // Dark Wine ikincil aksan
 
-    industrialBlue: '#2c5d8a',
-    industrialBlueLight: '#467eb0',
-    industrialBlueDark: '#1e3f5f',
+    industrialBlue: '#3c6491',
+    industrialBlueLight: '#6f99ce',
+    industrialBlueDark: '#1e3754',
 
-    industrialGray: '#526075',
-    industrialGrayLight: '#8291a8',
-    industrialGrayDark: '#263142',
+    industrialGray: '#475e78',
+    industrialGrayLight: '#7e98b5',
+    industrialGrayDark: '#16283d',
 
-    creamText: '#f6f1e7',
-    creamMuted: '#c8c1b4',
+    creamText: '#f3f6fa',
+    creamMuted: '#b5c5d8',
 
-    outline: '#0b101b',
-    toyHead: '#ffc933',
-    toyHeadShade: '#e0a91f',
+    outline: '#030a11',
+    toyHead: '#f2c98a',
+    toyHeadShade: '#d9a966',
 
     workers: {
       blueCollar: {
-        primary: '#2c5d8a',
-        secondary: '#1e3f5f',
-        accent: '#ffc933',
-        hat: '#1e3f5f',
+        primary: '#3c6491',
+        secondary: '#1e3754',
+        accent: '#c75450',
+        hat: '#1e3754',
       },
       grayCollar: {
-        primary: '#526075',
-        secondary: '#263142',
-        accent: '#8291a8',
-        hat: '#263142',
+        primary: '#475e78',
+        secondary: '#16283d',
+        accent: '#6f99ce',
+        hat: '#16283d',
       },
       yellowHat: {
-        primary: '#263142',
-        secondary: '#162033',
-        accent: '#ffc933',
-        hat: '#ffc933',
+        primary: '#7c2a27',
+        secondary: '#4d1917',
+        accent: '#c75450',
+        hat: '#c75450',
       },
     },
   },

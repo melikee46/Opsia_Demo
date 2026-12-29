@@ -34,7 +34,7 @@ function buildMiniDioramaSvg(palette) {
   return `
     <svg class="about-diorama-svg" viewBox="0 0 420 280" role="img" aria-label="Yeni operatörün tabletle doğru adımı öğrenmesini ve ustanın rahatça geri çekilmesini gösteren minyatür diorama">
       <!-- Stüdyo ışık konisi -->
-      <ellipse cx="210" cy="112" rx="165" ry="96" fill="rgba(255, 201, 51, 0.06)"/>
+      <ellipse cx="210" cy="112" rx="165" ry="96" fill="rgba(199, 84, 80, 0.09)"/>
 
       <!-- Arka dekoratif yavaş dişli -->
       <g class="about-gear" transform="translate(336, 74)">

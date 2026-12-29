@@ -83,9 +83,9 @@ function buildFallbackPhoneScreens(brandName) {
         </div>
         <div class="proto-visual proto-visual-yellow">
           <svg width="56" height="56" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <rect x="6" y="10" width="12" height="10" rx="2.5" stroke="#ffc933" stroke-width="2"/>
-            <path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3" stroke="#ffc933" stroke-width="2" stroke-linecap="round"/>
-            <circle cx="12" cy="15" r="1.5" fill="#ffc933"/>
+            <rect x="6" y="10" width="12" height="10" rx="2.5" stroke="#c75450" stroke-width="2"/>
+            <path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3" stroke="#c75450" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="12" cy="15" r="1.5" fill="#c75450"/>
           </svg>
         </div>
         <div class="proto-card">
@@ -275,7 +275,7 @@ export class Scene03Product {
             width: 180,
             margin: 3,
             color: {
-              dark: '#0f1623',
+              dark: '#071522',
               light: '#ffffff',
             },
           },

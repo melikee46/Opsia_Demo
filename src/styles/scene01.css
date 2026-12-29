@@ -4,7 +4,8 @@
   height: 100vh;
   overflow: hidden;
   background:
-    radial-gradient(ellipse 95% 65% at 50% 24%, var(--bg-elevated) 0%, var(--bg-base) 56%, var(--bg-deep) 100%);
+    radial-gradient(circle 42vw at 50% 42%, rgba(199, 84, 80, 0.22) 0%, rgba(111, 153, 206, 0.14) 36%, rgba(15, 34, 54, 0.55) 64%, var(--bg-base) 100%),
+    var(--bg-base);
 }
 
 /* Maket masası ufuk zemini ve çok ince stüdyo ızgarası */
@@ -41,8 +42,8 @@
   left: 2vw;
   background: radial-gradient(
     ellipse 52% 68% at 46% 18%,
-    rgba(255, 201, 51, 0.09) 0%,
-    rgba(246, 241, 231, 0.03) 42%,
+    rgba(111, 153, 206, 0.11) 0%,
+    rgba(199, 84, 80, 0.05) 42%,
     transparent 74%
   );
 }
@@ -53,8 +54,8 @@
   transform: translateX(-50%);
   background: radial-gradient(
     ellipse 58% 72% at 50% 16%,
-    rgba(255, 201, 51, 0.13) 0%,
-    rgba(246, 241, 231, 0.04) 46%,
+    rgba(199, 84, 80, 0.14) 0%,
+    rgba(111, 153, 206, 0.07) 46%,
     transparent 76%
   );
 }
@@ -63,8 +64,8 @@
   right: 2vw;
   background: radial-gradient(
     ellipse 52% 68% at 54% 18%,
-    rgba(255, 201, 51, 0.09) 0%,
-    rgba(246, 241, 231, 0.03) 42%,
+    rgba(111, 153, 206, 0.11) 0%,
+    rgba(199, 84, 80, 0.05) 42%,
     transparent 74%
   );
 }
@@ -145,8 +146,8 @@
   pointer-events: none;
   background: radial-gradient(
     ellipse 86% 80% at 50% 50%,
-    rgba(15, 22, 35, 0) 56%,
-    rgba(9, 13, 22, 0.56) 100%
+    rgba(7, 21, 34, 0) 56%,
+    rgba(4, 12, 20, 0.62) 100%
   );
 }
 
@@ -259,20 +260,20 @@
   padding: 11px 22px;
   border-radius: 999px;
   background: var(--accent-yellow);
-  color: var(--bg-base);
+  color: var(--cream);
   font-family: var(--font-display);
   font-size: clamp(13px, 1.35vw, 15px);
   font-weight: 700;
   letter-spacing: 0.01em;
-  box-shadow: 0 10px 26px rgba(9, 13, 22, 0.48), 0 0 0 1px rgba(255, 201, 51, 0.35);
+  box-shadow: 0 10px 26px rgba(4, 12, 20, 0.52), 0 0 0 1px rgba(199, 84, 80, 0.45);
   transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
   white-space: nowrap;
 }
 
 .intro-cta-primary:hover {
   transform: translateY(-2px);
-  background: #ffd457;
-  box-shadow: 0 14px 30px rgba(9, 13, 22, 0.56);
+  background: #d96b67;
+  box-shadow: 0 14px 30px rgba(4, 12, 20, 0.62);
 }
 
 .intro-cta-primary:active {
@@ -297,7 +298,7 @@
 
 .intro-cta-link:hover {
   color: var(--accent-yellow);
-  background: rgba(255, 201, 51, 0.08);
+  background: rgba(199, 84, 80, 0.12);
 }
 
 .intro-cta-sep {

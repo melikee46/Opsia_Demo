@@ -195,6 +195,17 @@ export class Scene04Team {
         const roleHtml = member.role && member.role.trim()
           ? `<span class="team-fig-role">${escapeHtml(member.role.trim())}</span>`
           : '';
+        const logosList = Array.isArray(member.logos)
+          ? member.logos.filter((l) => l && typeof l.src === 'string' && l.src.startsWith('/'))
+          : [];
+        const logosHtml = logosList.length
+          ? `<div class="team-fig-logos">${logosList
+              .map(
+                (l) =>
+                  `<img src="${escapeHtml(l.src)}" alt="${escapeHtml(l.alt || '')}" class="team-fig-logo" loading="lazy" />`
+              )
+              .join('')}</div>`
+          : '';
         const breathDelay = (idx * -0.7).toFixed(2);
         const blinkDelay = (idx * 1.15).toFixed(2);
         const waveDelay = (1.2 + idx * 1.9).toFixed(2);
@@ -213,6 +224,7 @@ export class Scene04Team {
             </div>
             <div class="team-fig-label">
               <span class="team-fig-name">${safeName}</span>
+              ${logosHtml}
               ${roleHtml}
             </div>
           </a>

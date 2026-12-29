@@ -71,13 +71,12 @@ export const CONTENT = {
     eyebrow: 'Hakkımızda',
     title: 'Sahaya hazır başlasınlar.',
     paragraphs: [
-      'Her fabrikada aynı sahne yaşanır. Yeni başlayan bir operatör, hücre durduğunda ne yapacağını bilemez ve ustaya koşar. Usta işini bırakıp adımları yeniden anlatır. Bu sırada hat bekler, acele artar ve kestirme yollar denenir.',
-      'Bu yalnızca bir zaman kaybı değil, aynı zamanda bir iş sağlığı ve güvenliği riski. Nadir görülen bir arıza, yeni operatörün hiç karşılaşmadığı bir durumdur. Adım atlanabilir, kilit unutulabilir. Çünkü önemli bilgi çoğu zaman dokümanda değil, ustanın aklında.',
-      'Opsia, yeni işe giren mavi yaka operatörleri sahaya çıkmadan önce hazırlayan oyunlaştırılmış bir eğitimdir. Ustanın bildiğini kısa senaryolara çeviriyoruz. Operatör kararını ekranda verir, yanlışını ekranda yapar, doğrusunu sahada uygular. Hedefimiz, ustaların üzerindeki yükü azaltmak, yeni operatörlerin sahaya daha rahat uyum sağlamasına yardımcı olmak ve güvenli çalışma alışkanlığını baştan kazandırmaktır.',
+      'Yeni başlayan bir operatör hücre durduğunda ustaya koşar; çünkü kritik bilgi çoğu zaman dokümanda değil, ustanın aklındadır.',
+      'Opsia, ustanın bildiğini kısa senaryolara çevirir. Operatör kararını ekranda verir, yanlışını ekranda yapar, doğrusunu sahada uygular.',
     ],
     // Yalnızca showProgramCredit: true iken gösterilir
     programParagraph:
-      "Bu fikri, Turkishe programı kapsamında Ford Otosan ortaklığıyla yürütülen She by Driventure'da, beş kişilik ekibimizle prototipe dönüştürdük.",
+      "She by Driventure (Turkishe & Ford Otosan ortaklığı) kapsamında beş kişilik ekibimizle prototipe dönüştürdük.",
     forWhoTitle: 'Kim için?',
     forWhoCards: [
       {
@@ -181,8 +180,9 @@ export const CONTENT = {
     members: [
       {
         name: 'Esra Baş',
-        role: '',
-        linkedinUrl: '#',
+        role: 'Biruni Üniversitesi',
+        logos: [{ src: '/logos/biruni.png', alt: 'Biruni Üniversitesi' }],
+        linkedinUrl: 'https://www.linkedin.com/in/esra-ba%C5%9F-5b4383333/',
         hairColor: '#2c1e16',
         hairStyle: 'bob',
         glasses: false,
@@ -191,8 +191,12 @@ export const CONTENT = {
       },
       {
         name: 'Sıla Kavaklı',
-        role: '',
-        linkedinUrl: '#',
+        role: 'Hacettepe Üniversitesi · Türk Havacılık ve Uzay Sanayii',
+        logos: [
+          { src: '/logos/hacettepe.png', alt: 'Hacettepe Üniversitesi' },
+          { src: '/logos/tusas.png', alt: 'Türk Havacılık ve Uzay Sanayii' },
+        ],
+        linkedinUrl: 'https://www.linkedin.com/in/s%C4%B1lakavakl%C4%B1/',
         hairColor: '#4b3022',
         hairStyle: 'ponytail',
         glasses: true,
@@ -201,8 +205,9 @@ export const CONTENT = {
       },
       {
         name: 'Duygu Bulut',
-        role: '',
-        linkedinUrl: '#',
+        role: 'Gebze Teknik Üniversitesi',
+        logos: [{ src: '/logos/gtu.png', alt: 'Gebze Teknik Üniversitesi' }],
+        linkedinUrl: 'https://www.linkedin.com/in/duygubulut1/',
         hairColor: '#1d1917',
         hairStyle: 'long',
         glasses: false,
@@ -211,8 +216,9 @@ export const CONTENT = {
       },
       {
         name: 'Melike Arslan',
-        role: '',
-        linkedinUrl: '#',
+        role: 'Zonguldak Bülent Ecevit Üniversitesi',
+        logos: [{ src: '/logos/zbeu.png', alt: 'Zonguldak Bülent Ecevit Üniversitesi' }],
+        linkedinUrl: 'https://www.linkedin.com/in/melikearslan1/',
         hairColor: '#5c3824',
         hairStyle: 'shoulder',
         glasses: true,
@@ -221,8 +227,9 @@ export const CONTENT = {
       },
       {
         name: 'Merve Kayrat',
-        role: '',
-        linkedinUrl: '#',
+        role: 'İstanbul Teknik Üniversitesi',
+        logos: [{ src: '/logos/itu.png', alt: 'İstanbul Teknik Üniversitesi' }],
+        linkedinUrl: 'https://www.linkedin.com/in/mervekayrat/',
         hairColor: '#36261d',
         hairStyle: 'bun',
         glasses: false,

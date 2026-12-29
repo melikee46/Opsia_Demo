@@ -1,22 +1,22 @@
 :root {
-  --bg-base: #0f1623;
-  --bg-elevated: #162033;
-  --bg-deep: #090d16;
+  --bg-base: #071522;
+  --bg-elevated: #0f2236;
+  --bg-deep: #040c14;
 
-  --accent-yellow: #ffc933;
-  --accent-yellow-soft: #e5ae1a;
-  --accent-orange: #ff7a3d;
+  --accent-yellow: #c75450;
+  --accent-yellow-soft: #7c2a27;
+  --accent-orange: #7c2a27;
 
-  --ind-blue: #2c5d8a;
-  --ind-blue-light: #467eb0;
-  --ind-blue-dark: #1e3f5f;
+  --ind-blue: #3c6491;
+  --ind-blue-light: #6f99ce;
+  --ind-blue-dark: #1e3754;
 
-  --ind-gray: #526075;
-  --ind-gray-light: #8291a8;
-  --ind-gray-dark: #263142;
+  --ind-gray: #475e78;
+  --ind-gray-light: #7e98b5;
+  --ind-gray-dark: #16283d;
 
-  --cream: #f6f1e7;
-  --cream-muted: #c8c1b4;
+  --cream: #f3f6fa;
+  --cream-muted: #b5c5d8;
   --grain-opacity: 0.035;
 
   --font-display: 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;

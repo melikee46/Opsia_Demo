@@ -71,7 +71,7 @@ function createGearNode({ x, y, radius, teeth, fill, rim, hub, outline, spokes =
         cx: Math.cos(a) * radius * 0.4,
         cy: Math.sin(a) * radius * 0.4,
         r: radius * 0.12,
-        fill: '#0f1623',
+        fill: '#071522',
         opacity: 0.72,
       })
     );
@@ -342,7 +342,7 @@ export function createFactoryBg({ bgLayer, midLayer, palette }) {
         y: beltTopY - 12 * scale,
         width: w + 80,
         height: h - (beltTopY - 12 * scale) + 40,
-        fill: 'rgba(15, 22, 35, 0.42)',
+        fill: 'rgba(7, 21, 34, 0.45)',
       })
     );
 
